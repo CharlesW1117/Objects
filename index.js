@@ -32,8 +32,8 @@ export function getCohort(student) {
 export function sortStudents(studentA, studentB) {
   if (studentA.name <= studentB.name) {
     return studentA;
-  }
-  return studentB;
+  } else {
+  return studentB;}
 }
 
 /**
@@ -66,7 +66,8 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  return { value: count.value + 1 };
+  count.value += 1;
+  return count;
 }
 
 /**
@@ -93,8 +94,8 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  const dx = Math.abs(from.x - to.x);
-  const dy = Math.abs(from.y - to.y);
+  const dx = Math.abs(to.x - from.x);
+  const dy = Math.abs(to.y - from.y);
   return dx + dy;
 }
 
@@ -111,13 +112,11 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  const result = [];
+  const herbivores = [];
   for (const animal of animals) {
-    if (animal.isHerbivore) {
-      result.push(animal);
+    if (animal.isHerbivore) herbivores.push(animal);
     }
-  }
-  return result
+  return herbivores;
 }
 
 /**
@@ -160,11 +159,11 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  let total = 0;
+  let cost = 0;
   for (const item of cart) {
-    total += item.quantity * item.price;
+    cost += item.quantity * item.price;
   }
-  return total;
+  return cost;
 }
 
 /**
